@@ -15,19 +15,20 @@ apple-touch-icon.png                             180px app icon, for home-screen
 icon-light.svg, icon-dark.svg                    the app icon on the page, light and dark
 sitemap.xml                                      the four pages, for Google and Bing; bump lastmod on edits
 googlefbde0691d7c1825b.html                      Google Search Console's proof we own the site; keep it
+CNAME                                            the domain, getretainer.app; GitHub reads it, so keep it
 .nojekyll                                        skip Jekyll; we are serving plain HTML
 ```
 
 ## Where it lives
 
-**https://retainerapp.github.io** — served by GitHub Pages from the repository
+**https://getretainer.app** — served by GitHub Pages from the repository
 `retainerapp/retainerapp.github.io`, owned by the free GitHub organisation `retainerapp`.
+The old address, https://retainerapp.github.io, sends people on to the new one, page for page.
+Versions of the app before 1.3 link to it, so it has to keep working.
 
-- Because the repository is named `<organisation>.github.io`, the site is served at the top of
-  the domain — which is what the links assume (`/styles.css`, `/privacy.html`). Served one folder
-  down, as an ordinary repository would be, every link and the stylesheet would break.
-- **Publishing is pushing.** Commit to `main`, push, and it's live in a minute or two. HTTPS is
-  automatic on github.io.
+- The site is served at the top of the domain, which is what the links assume (`/styles.css`,
+  `/privacy.html`).
+- **Publishing is pushing.** Commit to `main`, push, and it's live in a minute or two.
 - Support address: **retainerapp@icloud.com**, an iCloud alias. Reply *from the alias*, not a
   personal address.
 - Commits here are signed `Retainer <retainerapp@icloud.com>` (set in this repository's own git
@@ -37,17 +38,21 @@ App Store Connect needs two of these addresses:
 
 | Field | Address |
 |---|---|
-| Privacy Policy URL | https://retainerapp.github.io/privacy.html |
-| Support URL | https://retainerapp.github.io/support.html |
+| Privacy Policy URL | https://getretainer.app/privacy.html |
+| Support URL | https://getretainer.app/support.html |
 
-## A custom domain, later
+## The domain
 
-If a domain is ever bought: add a `CNAME` file here containing just the domain, point its DNS at
-GitHub Pages (four A records on the apex to 185.199.108.153, .109.153, .110.153 and .111.153, and a
-`www` CNAME to `retainerapp.github.io`), set the domain under the repository's Settings → Pages,
-and tick **Enforce HTTPS** once the certificate is issued. The links already assume the top of a
-domain, so nothing else changes. Don't add a `CNAME` file before the domain exists — GitHub will
-try to serve the site there and stop serving it at github.io.
+getretainer.app, bought at Porkbun on 22 December 2026. It renews every year by itself; if it
+ever lapsed, both addresses would stop working.
+
+- **At Porkbun**, the domain's DNS has two records, both pointing to `retainerapp.github.io`: an
+  ALIAS on the bare domain and a CNAME on `www`. Any other A, AAAA, ALIAS or CNAME record on
+  either can stop GitHub renewing the certificate.
+- **At GitHub**, the `CNAME` file here sets the domain, and **Enforce HTTPS** is on under the
+  repository's Settings → Pages. A `.app` address only opens over HTTPS, so it has to stay on.
+- **If the domain ever breaks:** delete the `CNAME` file and push. The site is then back at
+  https://retainerapp.github.io within a minute or two.
 
 ## Adding things
 
